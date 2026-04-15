@@ -31,7 +31,7 @@ header.scrolled {
     justify-content: space-between;
     align-items: center;
     padding: 0.5rem 1rem;
-    background: rgba(222, 214, 193, 0.6); /* Warna coklat semi-transparan */
+    background: rgba(255, 161, 96, 0.6); /* Warna coklat semi-transparan */
     backdrop-filter: blur(10px); /* Efek blur seperti kaca */
     -webkit-backdrop-filter: blur(10px); /* Safari support */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Bayangan lembut */
@@ -213,7 +213,7 @@ header.scrolled {
     right: 0px;
     width: 300px;
     height: calc(100% - 64px);
-    background: #EBE6DA;
+    background: #ffc7a0;
     backdrop-filter: blur(12px);
     padding: 2rem 1.5rem;
     display: flex;
@@ -250,46 +250,73 @@ header.scrolled {
 }
 
 
-
 /* ================== HEADER SECTION ================== */
 
-.hero {
-  position: relative;
-  height: 120vh;
-  overflow: hidden;
+.hero-image {
+    position: relative;
+    /*background: 
+        linear-gradient(to bottom, rgba(255,255,255,0) 70%, rgba(255,255,255,1) 100%),
+        url('asset/7.jpeg') no-repeat center/cover;*/
+    height: 110vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    color: white;
+    text-align: left;
+    padding-left: 5%;
+    overflow: hidden;
 }
 
-.hero-video {
-  position: absolute;
-  width: 100%;
-  height: 120vh;
-  object-fit: cover;
+.hero-slides {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 1;
+    overflow: hidden;
 }
 
-/* 🔥 ini pengganti linear-gradient kamu */
-.hero-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    #f1eee6 0%,
-    rgba(241, 238, 230, 0) 30%
-  );
+.hero-slides .slide {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    
 }
+
+.hero-slides .slide.active {
+    opacity: 1;
+}
+
 
 .hero-text {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  top: 50%;
-  transform: translateY(-50%);
+    position: relative;
+    z-index: 2; /* ini penting: paling atas */
+    color: white;
 }
+
+.hero-text h1 {
+    font-size: 3.3rem;
+    margin: 0;
+    color: white;
+    font-weight: 370;
+    text-shadow: 4px 4px 12px rgba(0,0,0,0.8);
+    
+}
+
+.hero-text p {
+    font-size: 1rem;
+    margin-top: 1rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+
 
 
 /* ======= ABOUT US ======= */
 #about {
   padding: 4rem 1rem;
-  background-color: #f1eee6;
+  background-color: #fae1cf;
   text-align: center;
 }
 
@@ -297,99 +324,149 @@ header.scrolled {
   color: #7B6456;
   font-size: 0.9rem;
   letter-spacing: 1px;
-  margin: 0;
+  margin: 10;
 }
 
 #about h2 {
   font-size: 2rem;
   font-weight: 500;
-  margin: 0 0 2rem 0;
+  margin-bottom: 2rem;
 }
 
-/* Kontainer isi (gambar + logo + teks) */
+/* ===== GRID LAYOUT ===== */
 .about-content {
-  max-width: 1024px;
+  max-width: 1300px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
   padding: 0 1rem;
 }
 
-/* Gambar utama */
+/* ===== FOTO ===== */
 .about-image img {
   width: 100%;
-  height: auto;
   border-radius: 20px;
   display: block;
-  margin: 10px auto;
 }
 
-/* Logo */
-.logo-group img {
-  height: clamp(80px, 10vw, 120px); /* Dulu 45px–80px, sekarang 80px–120px */
-  max-width: clamp(160px, 25vw, 300px); /* Lebih lebar juga */
-  object-fit: contain;
-  flex-shrink: 0;
+/* ===== KANAN ===== */
+.about-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.logo-group {
-  gap: 60px; /* dari 40px */
-  margin: 40px 0; /* dari 20px */
-}
-
-
-/* Paragraf */
+/* ===== TEXT ===== */
 .about-text {
   text-align: justify;
   font-size: 1rem;
   line-height: 1.7;
-  padding: 0 0.5rem;
 }
 
-@media screen and (max-width: 768px) {
+/* ===== LOGO ===== */
+/* ===== LOGO GROUP ===== */
+.logo-group {
+  display: flex;
+  gap: 30px;
+  margin-top: 25px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* tiap item */
+.logo-group a {
+  display: inline-block;
+}
+
+/* ukuran logo */
+.logo-group img {
+  height: clamp(30px, 5vw, 50px);
+  object-fit: contain;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* hover pop */
+.logo-group a:hover img {
+  transform: scale(1.08) translateY(-3px);
+  opacity: 0.8;
+}
+
+
+/* ===== SCROLL REVEAL DASAR ===== */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: all 0.5s ease;
+}
+
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+
+/* ===== STAGGER (MUNCUL 1 PER 1) ===== */
+.logo-group a:nth-child(1) { transition-delay: 0s; }
+.logo-group a:nth-child(2) { transition-delay: 0.1s; }
+.logo-group a:nth-child(3) { transition-delay: 0.2s; }
+.logo-group a:nth-child(4) { transition-delay: 0.3s; }
+.logo-group a:nth-child(5) { transition-delay: 0.4s; }
+
+
+/* ===== TABLET & HP ===== */
+@media screen and (max-width: 1330px) {
+
+  .about-content {
+    grid-template-columns: 1fr; /* jadi 1 kolom */
+    gap: 30px;
+  }
+
+  .about-right {
+    text-align: center;
+  }
+
+  .about-text {
+    text-align: justify;
+    font-size: 0.95rem;
+  }
+
+  .logo-group {
+    justify-content: center; /* logo ke tengah */
+    flex-wrap: wrap;
+  }
+
   .logo-group img {
     height: 70px;
     max-width: 180px;
   }
 }
 
-@media screen and (max-width: 600px) {
+/* ===== HP KECIL ===== */
+@media screen and (max-width: 480px) {
+
   #about h2 {
     font-size: 1.6rem;
   }
 
   .logo-group {
-    gap: 3rem;
-  }
-
-  .about-text {
-    font-size: 0.95rem;
-    padding: 0 0.75rem;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .logo-group {
-    gap: 2rem;
+    gap: 20px;
   }
 
   .logo-group img {
     height: 60px;
-    max-width: 160px;
+    max-width: 150px;
   }
 }
 
-@media screen and (max-width: 382px) {
-  .logo-group {
-    gap: 1.5rem;
-    flex-direction: column;
-    align-items: center;
-  }
+.about-image img {
+  transition: transform 0.4s ease;
+}
 
-  .logo-group img {
-    max-width: 160px;
-    width: 100%;
-    height: auto;
-    margin: 0; /* hilangin jarak bawah kalau ada */
-  }
+.about-image img:hover {
+  transform: scale(1.05);
 }
 
 
